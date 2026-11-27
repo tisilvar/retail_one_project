@@ -17,3 +17,39 @@ Para entregar valor ao negócio, eu utilizei **Python (Pandas)** integrado com *
 * Pandas
 * Matplotlib
 * SQLite
+
+## 📊 Resultados
+
+![Faturamento por mês](grafico_vendas.png)
+![Produtos mais vendidos](grafico_de_produtos.png)
+
+## 🗂️ Estrutura do projeto
+
+```
+├── data/                 # dados (não versionados, ver "Como obter os dados")
+├── src/
+│   ├── schema.sql        # criação das tabelas
+│   ├── create_db.py      # cria o banco SQLite
+│   ├── insert_data.py    # importa o CSV para a tabela sales
+│   ├── check_csv.py      # checagem rápida do CSV
+│   ├── queries.py        # consultas de negócio
+│   └── visualization.py # gráficos (Matplotlib)
+└── requirements.txt
+```
+
+## 📥 Como obter os dados
+
+Os dados não ficam no repositório por causa do tamanho. Baixe o dataset **Online Retail II** (UCI Machine Learning Repository), converta para CSV se necessário e salve como `data/online_retail_II.csv`.
+
+## ▶️ Como executar
+
+```bash
+python -m venv venv
+venv\Scripts\activate           # Windows (no Linux/macOS: source venv/bin/activate)
+pip install -r requirements.txt
+
+python src/create_db.py         # 1. cria o banco e as tabelas
+python src/insert_data.py       # 2. importa o CSV
+python src/queries.py           # 3. roda as consultas
+python src/visualization.py     # 4. gera os gráficos
+```
